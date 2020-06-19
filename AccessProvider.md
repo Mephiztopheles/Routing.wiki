@@ -3,7 +3,15 @@ Every Route has the option to allow and deny objects, which are carried by the r
 When creating a [route](https://github.com/Mephiztopheles/Routing/wiki/Routes), you get a `RouteBuilder`, which allows you to define `allow` or `deny` for this route.  
 For example you have a route like /users/list, which only an administrator should have access to.  
 So you can add `->allow( "ADMIN" );` to your route-creating and the user needs to have the role with the name `ADMIN`.
+
+The RouteBuilder allows varargs in every method, so you can add multiple items in one call:
+
+```php
+$router->add( "/projects/save", "ProjectController@save" )->allow( "ADMIN", "CLIENT_MANAGEMENT" )->allowMethod( "post", "put" );
+```
+
 If you go further on this page, you will see, how to check if the user has this role, you specified.
+
 
 You can also add a deny to don't allow a user with a specific right, to access this page. Depending on your logic from the AccessProvider, you can use both ways in one route.
 
