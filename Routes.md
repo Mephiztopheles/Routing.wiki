@@ -2,3 +2,25 @@ You define routes in your api to response to a specific path.
 
 The `Router` needs as first parameter the root path of your api.
 There are different ways to handle this. TO get a deeper look into the ideas of how the .htaccess file should look like, go to [htaccess section](https://github.com/Mephiztopheles/Routing/wiki/.htaccess)
+
+# HTML5-mode
+```php
+$router = new Router( "/api", new AccessProvider() );
+$router->get( "/login", "AuthController@login" );
+```
+For now you can ignore the AccessProvider. But you need to define it. Otherwise the router does not know if he is allowed to navigate to the route.
+
+This will configure the router to load the class AuthController, construct it and call the method which is provided after the @ sign
+Every method is provided as own method of the router, so you can also add put, options and atch, if you want to.  
+
+```php
+
+$router->post( "/user/<#id>", "UserController@save" );
+$router->get( "/user/<#id>", "UserController@get" ); // Exception
+
+$router->delete( "/logout", "AuthController@logout" )->allowMethod( "post" );
+```
+Since every method returns the created Route, you can change settings on each route after registering.  
+As you can see, i added a specific url twice. The router won't allow that. so be sure to have just one route per url.  
+You should also have noticed, that i added a variable to the route. You can identify that by the angle brackets and the text between.
+Which variables you can add, you can check here
