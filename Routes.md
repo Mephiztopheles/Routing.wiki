@@ -45,7 +45,7 @@ You should also have noticed, that i added a variable to the route. You can iden
 Which variables you can add, you can check [here](https://github.com/Mephiztopheles/Routing/wiki/URL-parameters)  
 The variables are added to the call like they are defined in the route. Example: `/user/<#userId>/role/<#roleId>`
 
-##Hash-mode
+## Hash-mode
 To be fair, the only thing, that you have to change is the root url:
 
 ```php
