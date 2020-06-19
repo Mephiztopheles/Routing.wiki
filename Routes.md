@@ -7,16 +7,6 @@ The routes expects to be able to load classes, if you use the autoload-function 
 
 If you use composer, i added a method to set the namespace of your controllers, which you want to load. Since you can't have multiple namespaces in the router, i would suggest, that you create all your controllers in the same folder. You could add the namespace for every controller to get the power back to have your controllers in different places.
 
-# HTML5-mode
-```php
-$router = new Router( "/api", new AccessProvider() );
-$router->get( "/login", "AuthController@login" );
-```
-For now you can ignore the [AccessProvider](https://github.com/Mephiztopheles/Routing/wiki/AccessProvider). But you need to define it. Otherwise the router does not know if he is allowed to navigate to the route.
-
-This will configure the router to load the class AuthController, construct it and call the method which is provided after the @ sign
-Every method is provided as own method of the router, so you can also add put, options and atch, if you want to.  
-
 ```php
 $router->setControllerNamespace( "Mephiztopheles\\app\\Controller" );
 ```
@@ -31,6 +21,16 @@ If you didn't know, you can tell composer to add your own namespaces to the auto
   }
 }
 ```
+
+# HTML5-mode
+```php
+$router = new Router( "/api", new AccessProvider() );
+$router->get( "/login", "AuthController@login" );
+```
+For now you can ignore the [AccessProvider](https://github.com/Mephiztopheles/Routing/wiki/AccessProvider). But you need to define it. Otherwise the router does not know if he is allowed to navigate to the route.
+
+This will configure the router to load the class AuthController, construct it and call the method which is provided after the @ sign
+Every method is provided as own method of the router, so you can also add put, options and atch, if you want to.  
 
 ```php
 $router->post( "/user/<#id>", "UserController@save" );
