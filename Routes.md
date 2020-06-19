@@ -36,10 +36,18 @@ Every method is provided as own method of the router, so you can also add put, o
 $router->post( "/user/<#id>", "UserController@save" );
 $router->get( "/user/<#id>", "UserController@get" ); // Exception
 
-$router->delete( "/logout", "AuthController@logout" )->allowMethod( "post" );
+$router->delete( "/logout", "AuthController@logout" )->allowMethod( "post" )->denyMethod( "post" );
 ```
-Since every method returns the created Route, you can change settings on each route after registering.  
+Since every method returns a RouteBuilder, you can change settings on each route after registering.  
+
 As you can see, i added a specific url twice. The router won't allow that. so be sure to have just one route per url.  
 You should also have noticed, that i added a variable to the route. You can identify that by the angle brackets and the text between.
 Which variables you can add, you can check [here](https://github.com/Mephiztopheles/Routing/wiki/URL-parameters)  
 The variables are added to the call like they are defined in the route. Example: `/user/<#userId>/role/<#roleId>`
+
+##Hash-mode
+To be fair, the only thing, that you have to change is the root url:
+
+```php
+$router = new Router( "", new AccessProvider() );
+```
