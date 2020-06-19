@@ -1,10 +1,10 @@
-Every Route has the option to allow and deny objects, which are carried by the route and passed when the AccessProvider checks if the route should be accessed or not. I didn't want to shrink your power down, so you can add every object, you want to. I use it to add the names of my roles, i want the user to have or not to have.
+Every Route has the option to allow and deny objects, which are carried by the [Route](https://github.com/Mephiztopheles/Routing/wiki/Routes) and passed when the AccessProvider checks if the [Route](https://github.com/Mephiztopheles/Routing/wiki/Routes) should be accessed or not. I didn't want to shrink your power down, so you can add every object, you want to. I use it to add the names of my roles, i want the user to have or not to have.
 
-When creating a [route](https://github.com/Mephiztopheles/Routing/wiki/Routes), you get a `RouteBuilder`, which allows you to define `allow` or `deny` for this route.  
-For example you have a route like /users/list, which only an administrator should have access to.  
+When creating a [Route](https://github.com/Mephiztopheles/Routing/wiki/Routes), you get a `RouteBuilder`, which allows you to define `allow` or `deny` for this [Route](https://github.com/Mephiztopheles/Routing/wiki/Routes).  
+For example you have a [Route](https://github.com/Mephiztopheles/Routing/wiki/Routes) like `/users/list`, which only an administrator should have access to.  
 So you can add `->allow( "ADMIN" );` to your route-creating and the user needs to have the role with the name `ADMIN`.
 
-The RouteBuilder allows varargs in every method, so you can add multiple items in one call:
+The `RouteBuilder` allows varargs in every method, so you can add multiple items in one call:
 
 ```php
 $router->add( "/projects/save", "ProjectController@save" )->allow( "ADMIN", "CLIENT_MANAGEMENT" )->allowMethod( "post", "put" );
