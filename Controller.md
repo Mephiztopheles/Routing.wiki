@@ -8,3 +8,5 @@ public function get ( Request $request, Response $response, int $id ) {
     // find by id
 }
 ```
+
+The returned value is examined by the [Router](https://github.com/Mephiztopheles/Routing/wiki/Router), if it is a [Response](https://github.com/Mephiztopheles/Routing/wiki/Response) or not. If not, it will treat the returned value automatically as json
