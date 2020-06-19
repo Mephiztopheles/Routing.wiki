@@ -23,4 +23,4 @@ $router->delete( "/logout", "AuthController@logout" )->allowMethod( "post" );
 Since every method returns the created Route, you can change settings on each route after registering.  
 As you can see, i added a specific url twice. The router won't allow that. so be sure to have just one route per url.  
 You should also have noticed, that i added a variable to the route. You can identify that by the angle brackets and the text between.
-Which variables you can add, you can check here
+Which variables you can add, you can check [here](https://github.com/Mephiztopheles/Routing/wiki/URL-parameters)
