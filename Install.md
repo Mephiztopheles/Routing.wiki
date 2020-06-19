@@ -1,5 +1,3 @@
-## install
-
 composer.json:
 ```json
 {
